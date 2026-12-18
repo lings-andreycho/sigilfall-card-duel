@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigilfall — Duel of the Four Tides</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-sigil">✦</span> SIGILFALL <span class="brand-sub">Duel of the Four Tides</span></div>
+    <div id="turn-banner">Your turn</div>
+    <div class="top-actions">
+      <button id="btn-how" class="ghost-btn" type="button">How to play</button>
+      <button id="btn-mute" class="ghost-btn" type="button">Sound: on</button>
+      <button id="btn-restart" class="ghost-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="enemy-zone" class="zone">
+      <div class="hero-row">
+        <div id="enemy-hero" class="hero enemy" data-target="enemy-hero" title="The Warden">
+          <div class="hero-face">♜</div>
+          <div class="hero-meta">
+            <div class="hero-name">The Warden <span id="enemy-title" class="hero-title">keeper of the drowned gate</span></div>
+            <div class="hp-bar"><div id="enemy-hp-fill" class="hp-fill enemy-fill"></div><span id="enemy-hp-text" class="hp-text">30 / 30</span></div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><label>Energy</label><div id="enemy-energy" class="pips"></div></div>
+            <div class="stat"><label>Deck</label><div id="enemy-deck" class="deck-count">19</div></div>
+          </div>
+        </div>
+        <div id="enemy-hand" class="hand enemy-hand" aria-label="Warden hand"></div>
+      </div>
+      <div id="enemy-board" class="board" aria-label="Warden board"></div>
+    </section>
+
+    <div id="midline">
+      <div id="combo-meter" title="Play cards of the same suit in one turn to build Resonance">
+        <span class="combo-label">RESONANCE</span>
+        <span id="combo-suit" class="combo-suit">—</span>
+        <span id="combo-pips" class="combo-pips"></span>
+        <span id="combo-note" class="combo-note">chain one suit for bonus power</span>
+      </div>
+      <div id="message" role="status">Choose a card, then choose its target.</div>
+      <button id="btn-end" type="button">End turn ⏎</button>
+    </div>
+
+    <section id="player-zone" class="zone">
+      <div id="player-board" class="board" aria-label="Your board"></div>
+      <div class="hero-row">
+        <div id="player-hero" class="hero player" title="You, the Tidecaller">
+          <div class="hero-face">♞</div>
+          <div class="hero-meta">
+            <div class="hero-name">You, the Tidecaller <span class="hero-title">last voice of the four tides</span></div>
+            <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player-fill"></div><span id="player-hp-text" class="hp-text">30 / 30</span></div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><label>Energy</label><div id="player-energy" class="pips"></div></div>
+            <div class="stat"><label>Deck</label><div id="player-deck" class="deck-count">19</div></div>
+          </div>
+        </div>
+        <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+      </div>
+    </section>
+
+    <aside id="log-panel">
+      <h2>Battle log</h2>
+      <ol id="log"></ol>
+      <div id="hint">Keys: <b>1–7</b> pick a card · <b>Enter</b> play it · <b>Space</b> end turn · <b>Esc</b> cancel · <b>M</b> mute</div>
+    </aside>
+  </main>
+
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-suits"><span class="suit-ember">▲</span><span class="suit-tide">●</span><span class="suit-thorn">◆</span><span class="suit-star">★</span></div>
+      <h1>SIGILFALL</h1>
+      <p class="tagline">Duel of the Four Tides — outplay the Warden, chain your suits, and bring the drowned gate down.</p>
+      <div class="title-rules">
+        <div><b>▲ Ember</b> burns bright and fast</div>
+        <div><b>● Tide</b> heals and draws</div>
+        <div><b>◆ Thorn</b> guards and endures</div>
+        <div><b>★ Star</b> bends the rules</div>
+      </div>
+      <p class="title-how">Spend energy to play sigil-cards, attack with your creatures, and chain cards of one suit in a turn to build <b>Resonance</b> bonus power. First hero to fall loses.</p>
+      <div class="difficulty" role="group" aria-label="Difficulty">
+        <button type="button" class="diff-btn" data-diff="apprentice">Apprentice<small>Warden 24 HP · gentle</small></button>
+        <button type="button" class="diff-btn selected" data-diff="warden">Warden<small>30 HP · cunning</small></button>
+        <button type="button" class="diff-btn" data-diff="archon">Archon<small>36 HP · ruthless</small></button>
+      </div>
+      <button id="btn-start" type="button">Begin the duel</button>
+      <p class="title-foot">Mouse or keyboard · plays fully offline · an original card game</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div id="end-sigil" class="end-sigil">✦</div>
+      <h1 id="end-title">Victory</h1>
+      <p id="end-text" class="tagline">The gate falls silent.</p>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="btn-again" type="button">Duel again</button>
+      <button id="btn-menu" type="button" class="ghost-btn big">Back to title</button>
+    </div>
+  </div>
+
+  <div id="how-screen" class="overlay hidden">
+    <div class="title-card how-card">
+      <h1 class="how-title">How to play</h1>
+      <ul class="how-list">
+        <li><b>Energy</b> refills and grows by 1 each of your turns (max 8). Cards cost the number in the blue gem.</li>
+        <li><b>Creatures</b> enter your board (max 4). They can attack from next turn unless they have <b>Swift</b>. Click a ready creature, then click an enemy creature or the Warden.</li>
+        <li><b>Guard</b> creatures must be attacked before anything behind them. <b>Drain</b> heals your hero for the damage dealt. <b>Pierce</b> sends excess damage through to the hero.</li>
+        <li><b>Resonance:</b> the 2nd, 3rd… card of the same suit you play in one turn gains +1/+1 (creature) or +1 effect. Watch the meter.</li>
+        <li><b>Spells</b> with a target glow when selected — click any creature or hero to aim them.</li>
+        <li>Draw a card each turn. An empty deck means <b>fatigue</b>: growing damage every draw. Reduce the Warden to 0 HP before he does the same to you.</li>
+      </ul>
+      <button id="btn-close-how" type="button">Back to the duel</button>
+    </div>
+  </div>
+
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
